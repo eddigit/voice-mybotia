@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Léa — Collaboratrice IA Vocale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style-v2.css" />
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <img src="https://res.cloudinary.com/dniurvpzd/image/upload/v1772032713/Logo_Collaborateur_IA_coujhr.svg"
+             alt="MyBotIA" class="logo-img" />
+      </div>
+      <div class="header-right">
+        <div class="agent-badge">
+          <span class="agent-dot"></span>
+          <span class="conn-dot" id="connDot"></span>
+          Léa · Collaboratrice IA
+        </div>
+        <button class="settings-btn" id="settingsBtn" aria-label="Paramètres audio">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Settings panel -->
+    <div class="settings-panel hidden" id="settingsPanel">
+      <div class="settings-header">
+        <h3>Paramètres audio</h3>
+        <button class="settings-close" id="settingsClose">&times;</button>
+      </div>
+
+      <div class="settings-row">
+        <label for="micSelect">Microphone</label>
+        <select id="micSelect"><option>Chargement...</option></select>
+      </div>
+
+      <div class="settings-row">
+        <label for="spkSelect">Sortie audio</label>
+        <select id="spkSelect"><option>Chargement...</option></select>
+      </div>
+
+      <div class="settings-row">
+        <button class="test-btn" id="micTestBtn">Tester le micro</button>
+        <div class="mic-level hidden" id="micLevel">
+          <div class="mic-level-bar" id="micLevelBar"></div>
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <span class="perm-status pending" id="permStatus">Vérification...</span>
+      </div>
+    </div>
+
+    <!-- Main card -->
+    <main class="card">
+      <!-- Avatar -->
+      <div class="avatar-ring" id="avatarRing">
+        <div class="avatar-inner">
+          <svg class="mic-icon" id="micIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+            <line x1="8" y1="22" x2="16" y2="22"/>
+          </svg>
+          <svg class="stop-icon hidden" id="stopIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="6" width="12" height="12" rx="2"/>
+          </svg>
+          <div class="spinner hidden" id="spinner"></div>
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="status-area">
+        <p class="status-label" id="statusLabel">Cliquez pour démarrer la conversation</p>
+        <div class="status-dots hidden" id="statusDots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- Mic button -->
+      <button class="mic-btn" id="micBtn" aria-label="Démarrer la conversation">
+        <span class="mic-btn-text" id="micBtnText">Démarrer</span>
+      </button>
+
+      <!-- Transcript area (scrollable) -->
+      <div class="transcript-area" id="transcriptArea"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Coach Digital Paris · <a href="https://mybotia.com" target="_blank">mybotia.com</a></p>
+    </footer>
+  </div>
+
+  <!-- VAD Silero WASM -->
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.0/dist/ort.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@ricky0123/vad-web@0.0.19/dist/bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

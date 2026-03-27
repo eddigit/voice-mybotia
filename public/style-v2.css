@@ -1,0 +1,268 @@
+/* ── Voice V2 — Additions (ne modifie PAS style.css) ─────────────────────── */
+
+/* Logo image */
+.logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+/* Header layout */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Settings gear button */
+.settings-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-light);
+  background: var(--surface-hover);
+}
+
+/* Settings panel */
+.settings-panel {
+  background: rgba(15, 15, 30, 0.95);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(12px);
+}
+
+.settings-panel.hidden {
+  display: none;
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.settings-header h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.settings-close {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.settings-close:hover {
+  color: var(--text-primary);
+}
+
+.settings-row {
+  margin-bottom: 12px;
+}
+
+.settings-row:last-child {
+  margin-bottom: 0;
+}
+
+.settings-row label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.settings-row select {
+  width: 100%;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+}
+
+.settings-row select:focus {
+  border-color: var(--violet);
+}
+
+.settings-row select option {
+  background: #1a1a2e;
+  color: var(--text-primary);
+}
+
+/* Test button */
+.test-btn {
+  padding: 8px 16px;
+  background: var(--violet-dim);
+  border: 1px solid var(--violet);
+  border-radius: var(--radius-sm);
+  color: var(--violet-bright);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.test-btn:hover {
+  background: rgba(139, 92, 246, 0.25);
+}
+
+/* [Correction 3] Permission request button style */
+.test-btn.request-perm {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: #f59e0b;
+  color: #f59e0b;
+  animation: perm-pulse 2s ease-in-out infinite;
+}
+
+.test-btn.request-perm:hover {
+  background: rgba(245, 158, 11, 0.3);
+}
+
+@keyframes perm-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.3); }
+  50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+}
+
+/* Mic level bar */
+.mic-level {
+  height: 6px;
+  background: var(--surface);
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.mic-level.hidden {
+  display: none;
+}
+
+.mic-level-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet), #22c55e);
+  border-radius: 3px;
+  width: 0%;
+  transition: width 0.05s;
+}
+
+/* Permission status */
+.perm-status {
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.perm-status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.perm-status.granted {
+  color: #22c55e;
+}
+
+.perm-status.granted::before {
+  background: #22c55e;
+}
+
+.perm-status.denied {
+  color: #ef4444;
+}
+
+.perm-status.denied::before {
+  background: #ef4444;
+}
+
+.perm-status.pending {
+  color: #f59e0b;
+}
+
+.perm-status.pending::before {
+  background: #f59e0b;
+}
+
+/* Connection indicator */
+.conn-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  margin-right: 2px;
+  vertical-align: middle;
+  transition: background 0.3s;
+}
+
+.conn-dot.connected {
+  background: #22c55e;
+}
+
+/* Transcript area — scrollable */
+.transcript-area {
+  max-height: 260px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.transcript-area::-webkit-scrollbar {
+  width: 4px;
+}
+
+.transcript-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.transcript-area::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 2px;
+}
+
+/* Speaking state — green glow */
+.avatar-ring.speaking {
+  box-shadow: 0 0 30px rgba(34, 197, 94, 0.4), 0 0 60px rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.5);
+}
+
+.avatar-ring.speaking .avatar-inner {
+  color: #22c55e;
+}
